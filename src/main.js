@@ -1,36 +1,19 @@
 import "./style.css";
-import plants from "../public/data/plants.json";
-import {
-  // Dashboard
-  totalTypes,
-  totalStock,
-  inventoryTotal,
 
-  // Weather
-  cityInput,
-  searchWeatherButton,
-  weatherInfo,
+import { getPlants } from "./api/plants.js";
+import { displayPlants } from "./ui/plantCards.js";
 
-  // Inventory
-  plantsGrid,
-  emptyInventory,
-  addPlantButton,
+async function loadPlants() {
+  try {
+    const plants = await getPlants();
 
-  // Dialog
-  plantDialog,
-  plantForm,
-  dialogTitle,
-  cancelPlantButton,
-  savePlantButton,
+    displayPlants(plants);
 
-  // Plant form inputs
-  plantNameInput,
-  scientificNameInput,
-  plantCategoryInput,
-  plantExposureInput,
-  plantQuantityInput,
-  plantPriceInput,
-  plantImageInput,
-} from "./dom/elements.js";
+    console.log("Loaded plants:", plants);
+    console.log("Number of plants:", plants.length);
+  } catch (error) {
+    console.error("Failed to load plants:", error);
+  }
+}
 
-console.log(plants);
+loadPlants();
