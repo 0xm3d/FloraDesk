@@ -1,13 +1,16 @@
 export async function getPlants() {
   try {
-    const res = await fetch("../../public/data/plants.json");
-    if (!res.ok) {
+    const response = await fetch("/data/plants.json");
+
+    if (!response.ok) {
       throw new Error("Failed to load plants");
     }
-    const plants = await res.json();
-    return plants;
+
+    const data = await response.json();
+
+    return data.plants;
   } catch (error) {
-    console.log("Error loading plants:", error);
+    console.error("Error loading plants:", error);
     throw error;
   }
 }
