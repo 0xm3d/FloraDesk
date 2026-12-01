@@ -33,4 +33,11 @@ import {
   plantImageInput,
 } from "./dom/elements.js";
 
-console.log(plants);
+import { getPlants } from "./api/plants.js";
+
+async function loadPlants() {
+  const plants = await getPlants();
+  console.log(plants);
+}
+
+loadPlants();
