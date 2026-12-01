@@ -42,6 +42,13 @@ export function createPlantCard(plant) {
   const quantity = document.createElement("p");
   quantity.textContent = `Quantity: ${plant.quantity}`;
   quantity.className = "text-sm font-medium text-[#26332B]";
+  if (plant.quantity <= 10) {
+    const critical = document.createElement("span");
+    critical.textContent = `The quantity is low`;
+    critical.className =
+      "border border-red-500 text-red-600 px-2 py-1 ml-3 rounded-xl";
+    quantity.append(critical);
+  }
 
   // Price
   const price = document.createElement("p");
