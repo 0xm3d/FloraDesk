@@ -1,15 +1,307 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>floradesk</title>
-    <link rel="stylesheet" href="src/style.css">
-  </head>
-  <body>
-    <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="FloraDesk — A botanical workspace for managing your nursery inventory." />
+
+  <title>FloraDesk — Botanical Workspace</title>
+
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="icon" href="public/favicon.ico" type="image/x-icon" />
+</head>
+
+<body class="min-h-screen bg-[#f7f6f0] text-[#26332b]">
+
+  <!-- header -->
+  <header class="flex items-center justify-between border-b border-[#e6e7de] px-6 py-4">
+
+    <a href="#dashboard" class="flex items-center gap-3" aria-label="FloraDesk home">
+      <img src="/favicon.ico" alt="flora desk logo image" class="h-10 w-10 object-contain" />
+
+      <div>
+        <p class="text-xl font-semibold tracking-tight">FloraDesk</p>
+        <p class="text-xs uppercase tracking-widest text-[#818b80]">
+          Botanical workspace
+        </p>
+      </div>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        <li><a href="#dashboard">Overview</a></li>
+        <li><a href="#inventory">Inventory</a></li>
+        <li><a href="#weather">Weather</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <!-- Main content -->
+  <main class="mx-auto max-w-7xl px-6 py-12">
+
+    <!-- Dashboard section -->
+    <section id="dashboard" aria-labelledby="dashboard-title">
+
+      <header class="mb-10">
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#71866e]">
+          Your nursery at a glance
+        </p>
+
+        <h1 id="dashboard-title" class="text-4xl font-semibold tracking-tight">
+          Growing overview<span class="text-[#71866e]">.</span>
+        </h1>
+
+        <p class="mt-3 text-sm text-[#818b80]">
+          A snapshot of your plants, stock and inventory value.
+        </p>
+      </header>
+
+      <!-- Inventory statistics -->
+      <div id="dashboard-kpis" class="grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="Inventory statistics">
+
+        <article id="plants-types" class="rounded-2xl border border-[#e6e7de] bg-white p-6">
+          <h2 class="text-sm font-medium text-[#818b80]">
+            Total references
+          </h2>
+
+          <p id="total-types" class="mt-5 text-4xl font-semibold">
+
+          </p>
+
+          <p class="mt-2 text-sm text-[#818b80]">
+            Different plant varieties
+          </p>
+        </article>
+
+        <article id="plants-stock" class="rounded-2xl border border-[#e6e7de] bg-white p-6">
+          <h2 class="text-sm font-medium text-[#818b80]">
+            Total stock
+          </h2>
+
+          <p id="total-stock" class="mt-5 text-4xl font-semibold">
+
+          </p>
+
+          <p class="mt-2 text-sm text-[#818b80]">
+            Individual plants available
+          </p>
+        </article>
+
+        <article id="inventory-value" class="rounded-2xl border border-[#e6e7de] bg-[#e9efe5] p-6">
+          <h2 class="text-sm font-medium text-[#60745e]">
+            Inventory value
+          </h2>
+
+          <p id="inventory-total" class="mt-5 text-4xl font-semibold">
+
+          </p>
+
+          <p class="mt-2 text-sm text-[#60745e]">
+            Total value of plants in stock · DH
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- Weather section -->
+    <section id="weather" class="mt-12 rounded-2xl border border-[#e6e7de] bg-white p-6"
+      aria-labelledby="weather-title">
+      <div class="mb-6">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#71866e]">
+          Local conditions
+        </p>
+
+        <h2 id="weather-title" class="mt-2 text-2xl font-semibold text-[#26332b]">
+          Weather overview
+        </h2>
+
+        <p class="mt-2 text-sm text-[#818b80]">
+          Check the weather conditions in your city.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div class="flex-1">
+          <label for="city" class="mb-2 block text-sm font-medium text-[#26332b]">
+            Choose a city
+          </label>
+
+          <input type="text" id="city" name="city" placeholder="e.g. Nador"
+            class="w-full rounded-xl border border-[#e6e7de] bg-[#f7f6f0] px-4 py-3 text-sm outline-none transition focus:border-[#71866e] focus:ring-2 focus:ring-[#71866e]/20" />
+        </div>
+
+        <button type="button" id="search-weather"
+          class="rounded-xl bg-[#355c45] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#26332b] focus:outline-none focus:ring-2 focus:ring-[#71866e] focus:ring-offset-2">
+          Search weather
+        </button>
+      </div>
+
+      <!-- container for weather -->
+      <div id="weather-info" class="mt-6" aria-live="polite"></div>
+    </section>
+
+    <!-- Inventory section -->
+    <section id="inventory" class="mt-12" aria-labelledby="inventory-title">
+      <!-- Section heading -->
+      <div class="mb-6 flex items-end justify-between">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#71866e]">
+            Your collection
+          </p>
+
+          <h2 id="inventory-title" class="mt-2 text-2xl font-semibold text-[#26332b]">
+            Plant inventory
+          </h2>
+
+          <p class="mt-2 text-sm text-[#818b80]">
+            Keep track of every plant in your nursery.
+          </p>
+        </div>
+
+        <button type="button" id="add-plant-button"
+          class="rounded-xl bg-[#355c45] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#26332b]">
+          + Add plant
+        </button>
+      </div>
+
+      <!-- Plants grid -->
+      <div id="plants-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Plant collection">
+      </div>
+
+      <!-- Empty state -->
+      <p id="empty-inventory" class="hidden py-12 text-center text-sm text-[#818b80]">
+        Your collection is waiting to grow.
+      </p>
+    </section>
+
+    <!-- Add / Edit Plant Dialog -->
+    <dialog id="plant-dialog"
+      class="w-full max-w-lg rounded-2xl border border-[#e6e7de] bg-[#f7f6f0] p-0 shadow-xl backdrop:bg-black/40"
+      aria-labelledby="dialog-title">
+      <form id="plant-form" class="space-y-5 p-6">
+
+        <!-- Dialog heading -->
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#71866e]">
+            Botanical collection
+          </p>
+
+          <h2 id="dialog-title" class="mt-2 text-2xl font-semibold text-[#26332b]">
+            Add a new plant
+          </h2>
+        </div>
+
+        <!-- Plant name -->
+        <div>
+          <label for="plant-name" class="mb-2 block text-sm font-medium">
+            Plant name
+          </label>
+          <input type="text" id="plant-name" name="name" placeholder="e.g. Aloe Vera"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+        </div>
+
+        <!-- Scientific name -->
+        <div>
+          <label for="scientific-name" class="mb-2 block text-sm font-medium">
+            Scientific name
+          </label>
+          <input type="text" id="scientific-name" name="scientificName" placeholder="e.g. Aloe barbadensis"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label for="plant-category" class="mb-2 block text-sm font-medium">
+            Category
+          </label>
+          <select id="plant-category" name="category"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
+            <option value="">Choose a category</option>
+            <option value="Interior">Interior</option>
+            <option value="Aromatic">Aromatic</option>
+            <option value="Fruit tree">Fruit tree</option>
+            <option value="Succulent">Succulent</option>
+          </select>
+        </div>
+
+        <!-- Exposure -->
+        <div>
+          <label for="plant-exposure" class="mb-2 block text-sm font-medium">
+            Exposure
+          </label>
+          <select id="plant-exposure" name="exposure"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
+            <option value="">Choose exposure</option>
+            <option value="Full sun">Full sun</option>
+            <option value="Partial shade">Partial shade</option>
+            <option value="Shade">Shade</option>
+          </select>
+        </div>
+
+        <!-- Quantity and price -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="plant-quantity" class="mb-2 block text-sm font-medium">
+              Quantity
+            </label>
+            <input type="number" id="plant-quantity" name="quantity" placeholder="0"
+              class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+          </div>
+
+          <div>
+            <label for="plant-price" class="mb-2 block text-sm font-medium">
+              Price (DH)
+            </label>
+            <input type="number" id="plant-price" name="price" placeholder="0.00"
+              class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+          </div>
+        </div>
+
+        <!-- Image URL -->
+        <div>
+          <label for="plant-image" class="mb-2 block text-sm font-medium">
+            Image URL <span class="font-normal text-[#818b80]">(optional)</span>
+          </label>
+          <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+        </div>
+
+        <!-- Form actions -->
+        <div class="flex justify-end gap-3 pt-3">
+          <button type="button" id="cancel-plant"
+            class="rounded-xl border border-[#e6e7de] px-5 py-3 text-sm font-medium text-[#26332b] transition hover:bg-white">
+            Cancel
+          </button>
+
+          <button type="submit" id="save-plant"
+            class="rounded-xl bg-[#355c45] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#26332b]">
+            Save plant
+          </button>
+        </div>
+
+      </form>
+    </dialog>
+
+  </main>
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-[#e6e7de] px-6 py-6">
+    <p class="text-center text-sm text-[#818b80]">
+      FloraDesk © 2026
+      <span class="mx-2">·</span>
+      Created with <span class="text-red-500">♥</span> by
+      <a href="https://github.com/0xm3d" target="_blank" rel="noopener noreferrer"
+        class="font-medium text-[#355c45] transition hover:underline">
+        0xm3d
+      </a>
+    </p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
