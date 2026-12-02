@@ -181,16 +181,14 @@
 
     <!-- Add / Edit Plant Dialog -->
     <dialog id="plant-dialog"
-      class="w-full max-w-lg rounded-2xl border border-[#e6e7de] bg-[#f7f6f0] p-0 shadow-xl backdrop:bg-black/40"
+      class="fixed inset-0 m-auto w-full max-w-lg rounded-2xl border border-[#e6e7de] bg-[#f7f6f0] p-0 shadow-xl backdrop:bg-black/40"
       aria-labelledby="dialog-title">
-      <form id="plant-form" class="space-y-5 p-6">
-
+      <form id="plant-form" class="space-y-5 p-6" novalidate>
         <!-- Dialog heading -->
         <div>
           <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#71866e]">
             Botanical collection
           </p>
-
           <h2 id="dialog-title" class="mt-2 text-2xl font-semibold text-[#26332b]">
             Add a new plant
           </h2>
@@ -203,6 +201,7 @@
           </label>
           <input type="text" id="plant-name" name="name" placeholder="e.g. Aloe Vera"
             class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+          <p id="plant-name-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
         </div>
 
         <!-- Scientific name -->
@@ -212,6 +211,7 @@
           </label>
           <input type="text" id="scientific-name" name="scientificName" placeholder="e.g. Aloe barbadensis"
             class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+          <p id="scientific-name-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
         </div>
 
         <!-- Category -->
@@ -227,20 +227,37 @@
             <option value="Fruit tree">Fruit tree</option>
             <option value="Succulent">Succulent</option>
           </select>
+          <p id="plant-category-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
         </div>
 
-        <!-- Exposure -->
+        <!-- Exposition -->
         <div>
-          <label for="plant-exposure" class="mb-2 block text-sm font-medium">
-            Exposure
+          <label for="plant-exposition" class="mb-2 block text-sm font-medium">
+            Exposition
           </label>
-          <select id="plant-exposure" name="exposure"
+          <select id="plant-exposition" name="exposition"
             class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
-            <option value="">Choose exposure</option>
+            <option value="">Choose exposition</option>
             <option value="Full sun">Full sun</option>
             <option value="Partial shade">Partial shade</option>
             <option value="Shade">Shade</option>
           </select>
+          <p id="plant-exposition-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
+        </div>
+
+        <!-- Watering -->
+        <div>
+          <label for="plant-watering" class="mb-2 block text-sm font-medium">
+            Watering
+          </label>
+          <select id="plant-watering" name="watering"
+            class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
+            <option value="">Choose watering frequency</option>
+            <option value="Fréquent">Frequent</option>
+            <option value="Modéré">Moderate</option>
+            <option value="Faible">Low</option>
+          </select>
+          <p id="plant-watering-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
         </div>
 
         <!-- Quantity and price -->
@@ -251,6 +268,7 @@
             </label>
             <input type="number" id="plant-quantity" name="quantity" placeholder="0"
               class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+            <p id="plant-quantity-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
           </div>
 
           <div>
@@ -259,6 +277,7 @@
             </label>
             <input type="number" id="plant-price" name="price" placeholder="0.00"
               class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+            <p id="plant-price-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
           </div>
         </div>
 
@@ -269,6 +288,7 @@
           </label>
           <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
             class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+          <p id="plant-image-error" class="mt-1 text-sm text-red-600" aria-live="polite"></p>
         </div>
 
         <!-- Form actions -->
@@ -283,9 +303,9 @@
             Save plant
           </button>
         </div>
-
       </form>
     </dialog>
+
 
   </main>
   <!-- Footer -->

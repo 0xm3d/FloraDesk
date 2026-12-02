@@ -24,7 +24,27 @@ export const savePlantButton = document.querySelector("#save-plant");
 export const plantNameInput = document.querySelector("#plant-name");
 export const scientificNameInput = document.querySelector("#scientific-name");
 export const plantCategoryInput = document.querySelector("#plant-category");
-export const plantExposureInput = document.querySelector("#plant-exposure");
+export const plantExpositionInput = document.querySelector("#plant-exposition");
 export const plantQuantityInput = document.querySelector("#plant-quantity");
 export const plantPriceInput = document.querySelector("#plant-price");
 export const plantImageInput = document.querySelector("#plant-image");
+export const plantWateringInput = document.querySelector("#plant-watering");
+// Plant form error messages
+export const plantNameError = document.querySelector("#plant-name-error");
+export const scientificNameError = document.querySelector(
+  "#scientific-name-error",
+);
+export const plantCategoryError = document.querySelector(
+  "#plant-category-error",
+);
+export const plantExpositionError = document.querySelector(
+  "#plant-exposition-error",
+);
+export const plantWateringError = document.querySelector(
+  "#plant-watering-error",
+);
+export const plantQuantityError = document.querySelector(
+  "#plant-quantity-error",
+);
+export const plantPriceError = document.querySelector("#plant-price-error");
+export const plantImageError = document.querySelector("#plant-image-error");

@@ -72,7 +72,7 @@ export function displayPlants(plants) {
 
   emptyInventory.classList.add("hidden");
 
-  plants.forEach((plant) => {
+  plants.map((plant) => {
     const card = createPlantCard(plant);
     plantsGrid.append(card);
   });
