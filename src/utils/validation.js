@@ -12,3 +12,9 @@ export function validateUrl(value) {
   const regex = /^https?:\/\/.+\..+/;
   return regex.test(value);
 }
+
+// validate whole numbers
+export function validateInteger(value) {
+  const regex = /^\d+$/;
+  return regex.test(value);
+}
