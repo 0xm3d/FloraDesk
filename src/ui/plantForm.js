@@ -21,6 +21,8 @@ import {
   plantImageError,
 } from "../dom/elements.js";
 
+import { addPlant, getPlants } from "../state/plants.js";
+
 import {
   validateRequired,
   validateNumber,
@@ -28,22 +30,24 @@ import {
   validateUrl,
 } from "../utils/validation.js";
 
-// Open the plant dialog
+import { displayPlants } from "./plantCards.js";
+
+// open dialog
 addPlantButton.addEventListener("click", () => {
   plantDialog.showModal();
 });
 
-// Close the plant dialog
+// close dialog
 cancelPlantButton.addEventListener("click", () => {
   plantDialog.close();
 });
 
-// Display an error message
+// display an error message
 function showError(errorElement, message) {
   errorElement.textContent = message;
 }
 
-// Clear all error messages
+// clear all error messages
 function clearErrors() {
   plantNameError.textContent = "";
   scientificNameError.textContent = "";
@@ -55,7 +59,7 @@ function clearErrors() {
   plantImageError.textContent = "";
 }
 
-// Validate the form when submitted
+// validate the form when submitted
 plantForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -63,58 +67,59 @@ plantForm.addEventListener("submit", (event) => {
 
   let isValid = true;
 
-  // Validate plant name
+  // validate plant name
   if (!validateRequired(plantNameInput.value)) {
     showError(plantNameError, "Plant name is required.");
     isValid = false;
   }
 
-  // Validate scientific name
+  // validate scientific name
   if (!validateRequired(scientificNameInput.value)) {
     showError(scientificNameError, "Scientific name is required.");
     isValid = false;
   }
 
-  // Validate category
+  // validate category
   if (!validateRequired(plantCategoryInput.value)) {
     showError(plantCategoryError, "Please select a category.");
     isValid = false;
   }
 
-  // Validate exposition
+  // validate exposition
   if (!validateRequired(plantExpositionInput.value)) {
     showError(plantExpositionError, "Please select an exposition.");
     isValid = false;
   }
 
-  // Validate watering
+  // validate watering
   if (!validateRequired(plantWateringInput.value)) {
     showError(plantWateringError, "Please select a watering frequency.");
     isValid = false;
   }
 
-  // Validate quantity
+  // validate quantity
   if (!validateInteger(plantQuantityInput.value)) {
     showError(plantQuantityError, "Quantity must be a whole number.");
     isValid = false;
   }
 
-  // Validate price
+  // validate price
   if (!validateNumber(plantPriceInput.value)) {
     showError(plantPriceError, "Price must be greater than 0.");
     isValid = false;
   }
 
-  // Validate image URL (optional)
+  // validate image url (optional)
   if (!validateUrl(plantImageInput.value)) {
     showError(plantImageError, "Please enter a valid image URL.");
     isValid = false;
   }
 
-  // Stop if the form is invalid
+  // stop if the form is invalid
   if (!isValid) return;
 
   const newPlant = {
+    id: crypto.randomUUID(),
     name: plantNameInput.value.trim(),
     scientificName: scientificNameInput.value.trim(),
     category: plantCategoryInput.value,
@@ -125,5 +130,9 @@ plantForm.addEventListener("submit", (event) => {
     image: plantImageInput.value.trim(),
   };
 
-  console.log(newPlant);
+  addPlant(newPlant);
+  displayPlants(getPlants());
+
+  plantForm.reset();
+  plantDialog.close();
 });
