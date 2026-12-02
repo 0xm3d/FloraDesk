@@ -28,8 +28,7 @@ export const plantExpositionInput = document.querySelector("#plant-exposition");
 export const plantQuantityInput = document.querySelector("#plant-quantity");
 export const plantPriceInput = document.querySelector("#plant-price");
 export const plantImageInput = document.querySelector("#plant-image");
-export const plantWatering = document.querySelector("#plant-watering");
-
+export const plantWateringInput = document.querySelector("#plant-watering");
 // Plant form error messages
 export const plantNameError = document.querySelector("#plant-name-error");
 export const scientificNameError = document.querySelector(
