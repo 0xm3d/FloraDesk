@@ -1,14 +1,17 @@
 import "./style.css";
 
-import { getPlants } from "./api/plants.js";
+import { getPlants as fetchPlants } from "./api/plants.js";
+import { setPlants, getPlants } from "./state/plants.js";
 import { displayPlants } from "./ui/plantCards.js";
 import "./ui/plantForm.js";
 
 async function init() {
   try {
-    const plants = await getPlants();
+    const initialPlants = await fetchPlants();
 
-    displayPlants(plants);
+    setPlants(initialPlants);
+
+    displayPlants(getPlants());
   } catch (error) {
     console.error("failed to load plants:", error);
   }
