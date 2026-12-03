@@ -21,7 +21,13 @@ import {
   plantImageError,
 } from "../dom/elements.js";
 
-import { addPlant, getPlants } from "../state/plants.js";
+import {
+  addPlant,
+  getPlants,
+  updatePlant,
+  getEditingPlantId,
+  setEditingPlantId,
+} from "../state/plants.js";
 
 import {
   validateRequired,
@@ -34,12 +40,18 @@ import { displayPlants } from "./plantCards.js";
 
 // open dialog
 addPlantButton.addEventListener("click", () => {
+  setEditingPlantId(null);
+  plantForm.reset();
+  clearErrors();
   plantDialog.showModal();
 });
 
 // close dialog
 cancelPlantButton.addEventListener("click", () => {
   plantDialog.close();
+  plantForm.reset();
+  clearErrors();
+  setEditingPlantId(null);
 });
 
 // display an error message
@@ -109,7 +121,7 @@ plantForm.addEventListener("submit", (event) => {
     isValid = false;
   }
 
-  // validate image url (optional)
+  // validate image url
   if (!validateUrl(plantImageInput.value)) {
     showError(plantImageError, "Please enter a valid image URL.");
     isValid = false;
@@ -118,8 +130,10 @@ plantForm.addEventListener("submit", (event) => {
   // stop if the form is invalid
   if (!isValid) return;
 
-  const newPlant = {
-    id: crypto.randomUUID(),
+  const editingPlantId = getEditingPlantId();
+
+  const plantData = {
+    id: editingPlantId || `plt-${Date.now()}`,
     name: plantNameInput.value.trim(),
     scientificName: scientificNameInput.value.trim(),
     category: plantCategoryInput.value,
@@ -130,9 +144,17 @@ plantForm.addEventListener("submit", (event) => {
     image: plantImageInput.value.trim(),
   };
 
-  addPlant(newPlant);
+  // update or add plant
+  if (editingPlantId) {
+    updatePlant(plantData);
+  } else {
+    addPlant(plantData);
+  }
+
   displayPlants(getPlants());
 
+  // reset form and editing state
+  setEditingPlantId(null);
   plantForm.reset();
   plantDialog.close();
 });
