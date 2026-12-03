@@ -28,3 +28,7 @@ export function updatePlant(updatedPlant) {
 
   plants[index] = updatedPlant;
 }
+
+export function deletePlant(plantId) {
+  plants = plants.filter((plant) => plant.id !== plantId);
+}
