@@ -55,4 +55,6 @@ export const deleteForm = document.querySelector("#delete-form");
 export const cancelDeleteButton = document.querySelector("#cancel-delete");
 export const deleteMessage = document.querySelector("#delete-message");
 
+// inventory filters
 export const searchPlantsInput = document.querySelector("#search-plants");
+export const filterCategorySelect = document.querySelector("#filter-category");
