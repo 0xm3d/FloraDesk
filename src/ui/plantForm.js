@@ -29,6 +29,8 @@ import {
   setEditingPlantId,
 } from "../state/plants.js";
 
+import { updateDashboard } from "./dashboard.js";
+
 import {
   validateRequired,
   validateNumber,
@@ -152,6 +154,7 @@ plantForm.addEventListener("submit", (event) => {
   }
 
   displayPlants(getPlants());
+  updateDashboard();
 
   // reset form and editing state
   setEditingPlantId(null);
