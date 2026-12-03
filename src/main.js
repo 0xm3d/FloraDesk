@@ -3,6 +3,8 @@ import "./style.css";
 import { getPlants as fetchPlants } from "./api/plants.js";
 import { setPlants, getPlants } from "./state/plants.js";
 import { displayPlants } from "./ui/plantCards.js";
+import { updateDashboard } from "./ui/dashboard.js";
+
 import "./ui/plantForm.js";
 
 async function init() {
@@ -12,6 +14,7 @@ async function init() {
     setPlants(initialPlants);
 
     displayPlants(getPlants());
+    updateDashboard();
   } catch (error) {
     console.error("failed to load plants:", error);
   }
