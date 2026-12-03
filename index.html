@@ -145,6 +145,55 @@
       <div id="weather-info" class="mt-6" aria-live="polite"></div>
     </section>
 
+
+    <!-- inventory controls -->
+    <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+
+      <!-- search -->
+      <div>
+        <label for="search-plants" class="mb-2 block text-sm font-medium">
+          Search plants
+        </label>
+        <input type="search" id="search-plants" placeholder="Search by plant name..."
+          class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]" />
+      </div>
+
+      <!-- category filter -->
+      <div>
+        <label for="filter-category" class="mb-2 block text-sm font-medium">
+          Filter by category
+        </label>
+        <select id="filter-category"
+          class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
+          <option value="">All categories</option>
+          <option value="Aromatique">Aromatic</option>
+          <option value="Plante d'intérieur">Interior plant</option>
+          <option value="Arbre fruitier">Fruit tree</option>
+          <option value="Succulente">Succulent</option>
+          <option value="Plante ornementale">Ornamental plant</option>
+        </select>
+      </div>
+
+      <!-- sorting -->
+      <div>
+        <label for="sort-plants" class="mb-2 block text-sm font-medium">
+          Sort by
+        </label>
+        <select id="sort-plants"
+          class="w-full rounded-xl border border-[#e6e7de] bg-white px-4 py-3 text-sm outline-none focus:border-[#71866e]">
+          <option value="">Default order</option>
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="price-asc">Price (Low to High)</option>
+          <option value="price-desc">Price (High to Low)</option>
+          <option value="quantity-asc">Quantity (Low to High)</option>
+          <option value="quantity-desc">Quantity (High to Low)</option>
+        </select>
+      </div>
+
+    </div>
+
+
     <!-- Inventory section -->
     <section id="inventory" class="mt-12" aria-labelledby="inventory-title">
       <!-- Section heading -->
