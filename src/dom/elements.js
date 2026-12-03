@@ -49,7 +49,7 @@ export const plantQuantityError = document.querySelector(
 export const plantPriceError = document.querySelector("#plant-price-error");
 export const plantImageError = document.querySelector("#plant-image-error");
 
-//delete dialog
+//delete dialognex
 export const deleteDialog = document.querySelector("#delete-dialog");
 export const deleteForm = document.querySelector("#delete-form");
 export const cancelDeleteButton = document.querySelector("#cancel-delete");
