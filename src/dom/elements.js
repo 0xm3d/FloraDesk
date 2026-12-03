@@ -54,3 +54,5 @@ export const deleteDialog = document.querySelector("#delete-dialog");
 export const deleteForm = document.querySelector("#delete-form");
 export const cancelDeleteButton = document.querySelector("#cancel-delete");
 export const deleteMessage = document.querySelector("#delete-message");
+
+export const searchPlantsInput = document.querySelector("#search-plants");
