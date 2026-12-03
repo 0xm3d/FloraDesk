@@ -12,6 +12,8 @@ import {
   plantImageInput,
 } from "../dom/elements.js";
 
+import { openDeleteDialog } from "./plantDelete.js";
+
 import { getPlants, setEditingPlantId } from "../state/plants.js";
 
 export function createPlantCard(plant) {
@@ -80,7 +82,7 @@ export function createPlantCard(plant) {
   const modify = document.createElement("button");
   modify.textContent = "Modify";
   modify.className =
-    "bg-red-600 text-white px-2 py-1 mx-5 rounded-[8px] w-[100px]";
+    "bg-green-600 text-white px-2 py-1 mx-5 rounded-[8px] w-[100px]";
   modify.dataset.id = plant.id;
 
   // open and prefill edit form
@@ -105,7 +107,28 @@ export function createPlantCard(plant) {
     plantDialog.showModal();
   });
 
-  btns.append(modify);
+  const remove = document.createElement("button");
+
+  remove.type = "button";
+  remove.textContent = "Delete";
+  remove.dataset.id = plant.id;
+
+  remove.className =
+    "bg-red-600 text-white px-2 py-1 mx-5 rounded-[8px] w-[100px]";
+
+  remove.addEventListener("click", () => {
+    const selectedPlant = getPlants().find(
+      (item) => item.id === remove.dataset.id,
+    );
+
+    if (!selectedPlant) return;
+
+    openDeleteDialog(selectedPlant, () => {
+      displayPlants(getPlants());
+    });
+  });
+
+  btns.append(modify, remove);
 
   card.append(img, div, btns);
 
