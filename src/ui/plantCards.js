@@ -1,4 +1,18 @@
-import { plantsGrid, emptyInventory } from "../dom/elements.js";
+import {
+  plantsGrid,
+  emptyInventory,
+  plantDialog,
+  plantNameInput,
+  scientificNameInput,
+  plantCategoryInput,
+  plantExpositionInput,
+  plantWateringInput,
+  plantQuantityInput,
+  plantPriceInput,
+  plantImageInput,
+} from "../dom/elements.js";
+
+import { getPlants, setEditingPlantId } from "../state/plants.js";
 
 export function createPlantCard(plant) {
   const card = document.createElement("article");
@@ -6,58 +20,94 @@ export function createPlantCard(plant) {
   card.className =
     "group overflow-hidden rounded-xl border border-[#E6E7DE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg";
 
-  // Image
+  // create plant image
   const img = document.createElement("img");
   img.src = plant.image;
   img.alt = `${plant.name} cover image`;
   img.className =
     "h-52 w-full object-cover transition duration-500 group-hover:scale-105";
 
-  // Card content
+  // create card content
   const div = document.createElement("div");
   div.className = "flex flex-col gap-2 p-4";
 
-  // Name
+  // plant name
   const name = document.createElement("h3");
   name.textContent = plant.name;
   name.className = "text-lg font-semibold text-[#26332B]";
 
-  // Scientific name
+  // scientific name
   const scName = document.createElement("p");
   scName.textContent = plant.scientificName;
   scName.className = "text-sm italic text-[#818B80]";
 
-  // Category
+  // category
   const category = document.createElement("span");
   category.textContent = plant.category;
   category.className =
     "w-fit rounded-full bg-[#E9EFE5] px-3 py-1 text-xs font-medium text-[#355C45]";
 
-  // Exposure
+  // exposition
   const exposition = document.createElement("p");
   exposition.textContent = `Exposition: ${plant.exposition}`;
   exposition.className = "text-sm text-[#818B80]";
 
-  // Quantity
+  // quantity
   const quantity = document.createElement("p");
   quantity.textContent = `Quantity: ${plant.quantity}`;
   quantity.className = "text-sm font-medium text-[#26332B]";
-  if (plant.quantity <= 10) {
+
+  if (plant.quantity <= 5) {
     const critical = document.createElement("span");
-    critical.textContent = `The quantity is low`;
+    critical.textContent = "Low stock";
     critical.className =
       "border border-red-500 text-red-600 px-2 py-1 ml-3 rounded-xl";
     quantity.append(critical);
   }
 
-  // Price
+  // price
   const price = document.createElement("p");
   price.textContent = `${plant.price} MAD`;
   price.className = "mt-2 text-lg font-semibold text-[#355C45]";
 
   div.append(name, scName, category, exposition, quantity, price);
 
-  card.append(img, div);
+  // create action buttons
+  const btns = document.createElement("div");
+  btns.className = "flex justify-between p-3 mt-2";
+
+  // modify button
+  const modify = document.createElement("button");
+  modify.textContent = "Modify";
+  modify.className =
+    "bg-red-600 text-white px-2 py-1 mx-5 rounded-[8px] w-[100px]";
+  modify.dataset.id = plant.id;
+
+  // open and prefill edit form
+  modify.addEventListener("click", () => {
+    const selectedPlant = getPlants().find(
+      (item) => item.id === modify.dataset.id,
+    );
+
+    if (!selectedPlant) return;
+
+    setEditingPlantId(selectedPlant.id);
+
+    plantNameInput.value = selectedPlant.name;
+    scientificNameInput.value = selectedPlant.scientificName;
+    plantCategoryInput.value = selectedPlant.category;
+    plantExpositionInput.value = selectedPlant.exposition;
+    plantWateringInput.value = selectedPlant.watering;
+    plantQuantityInput.value = selectedPlant.quantity;
+    plantPriceInput.value = selectedPlant.price;
+    plantImageInput.value = selectedPlant.image;
+
+    plantDialog.showModal();
+  });
+
+  btns.append(modify);
+
+  card.append(img, div, btns);
 
   return card;
 }
@@ -72,7 +122,7 @@ export function displayPlants(plants) {
 
   emptyInventory.classList.add("hidden");
 
-  plants.map((plant) => {
+  plants.forEach((plant) => {
     const card = createPlantCard(plant);
     plantsGrid.append(card);
   });
