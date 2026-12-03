@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @theme {
-    --color-forest: #355c45;
+  --color-forest: #355c45;
   --color-leaf: #e9efe5;
   --color-ink: #26332b;
   --color-muted: #818b80;
