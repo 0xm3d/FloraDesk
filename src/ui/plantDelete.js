@@ -5,6 +5,7 @@ import {
   deleteMessage,
 } from "../dom/elements.js";
 
+import { updateDashboard } from "./dashboard.js";
 import { deletePlant } from "../state/plants.js";
 
 let selectedPlantId = null;
@@ -33,6 +34,8 @@ deleteForm.addEventListener("submit", (event) => {
   if (onDeleteCallback) {
     onDeleteCallback();
   }
+
+  updateDashboard();
 
   deleteDialog.close();
 });
