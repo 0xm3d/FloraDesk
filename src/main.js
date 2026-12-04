@@ -4,8 +4,10 @@ import { getPlants as fetchPlants } from "./api/plants.js";
 import { setPlants, getPlants } from "./state/plants.js";
 import { displayPlants } from "./ui/plantCards.js";
 import { updateDashboard } from "./ui/dashboard.js";
+import "./ui/plantSearch.js";
 
 import "./ui/plantForm.js";
+import "./ui/plantSearch.js";
 
 async function init() {
   try {
