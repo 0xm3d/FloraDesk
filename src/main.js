@@ -7,6 +7,7 @@ import { updateDashboard } from "./ui/dashboard.js";
 import "./ui/plantSearch.js";
 
 import "./ui/plantForm.js";
+import "./ui/plantSearch.js";
 
 async function init() {
   try {

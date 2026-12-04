@@ -58,3 +58,4 @@ export const deleteMessage = document.querySelector("#delete-message");
 // inventory filters
 export const searchPlantsInput = document.querySelector("#search-plants");
 export const filterCategorySelect = document.querySelector("#filter-category");
+export const sortPlantsSelect = document.querySelector("#sort-plants");
