@@ -73,6 +73,90 @@ function clearErrors() {
   plantImageError.textContent = "";
 }
 
+// validate one field
+function validateField(input, errorElement, validation, message) {
+  if (!validation(input.value)) {
+    showError(errorElement, message);
+    return false;
+  }
+
+  showError(errorElement, "");
+  return true;
+}
+
+// validate fields while typing or changing values
+plantNameInput.addEventListener("input", () => {
+  validateField(
+    plantNameInput,
+    plantNameError,
+    validateRequired,
+    "Plant name is required.",
+  );
+});
+
+scientificNameInput.addEventListener("input", () => {
+  validateField(
+    scientificNameInput,
+    scientificNameError,
+    validateRequired,
+    "Scientific name is required.",
+  );
+});
+
+plantCategoryInput.addEventListener("change", () => {
+  validateField(
+    plantCategoryInput,
+    plantCategoryError,
+    validateRequired,
+    "Please select a category.",
+  );
+});
+
+plantExpositionInput.addEventListener("change", () => {
+  validateField(
+    plantExpositionInput,
+    plantExpositionError,
+    validateRequired,
+    "Please select an exposition.",
+  );
+});
+
+plantWateringInput.addEventListener("change", () => {
+  validateField(
+    plantWateringInput,
+    plantWateringError,
+    validateRequired,
+    "Please select a watering frequency.",
+  );
+});
+
+plantQuantityInput.addEventListener("input", () => {
+  validateField(
+    plantQuantityInput,
+    plantQuantityError,
+    validateInteger,
+    "Quantity must be a whole number.",
+  );
+});
+
+plantPriceInput.addEventListener("input", () => {
+  validateField(
+    plantPriceInput,
+    plantPriceError,
+    validateNumber,
+    "Price must be greater than 0.",
+  );
+});
+
+plantImageInput.addEventListener("input", () => {
+  validateField(
+    plantImageInput,
+    plantImageError,
+    validateUrl,
+    "Please enter a valid image URL.",
+  );
+});
+
 // validate the form when submitted
 plantForm.addEventListener("submit", (event) => {
   event.preventDefault();

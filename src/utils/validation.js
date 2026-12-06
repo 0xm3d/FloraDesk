@@ -5,10 +5,12 @@ export function validateRequired(value) {
 
 export function validateNumber(value) {
   const regex = /^\d+(\.\d+)?$/;
-  return regex.test(value);
+  return regex.test(value) && Number(value) > 0;
 }
 
 export function validateUrl(value) {
+  if (value.trim() === "") return true;
+
   const regex = /^https?:\/\/.+\..+/;
   return regex.test(value);
 }
