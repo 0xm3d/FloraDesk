@@ -10,7 +10,7 @@ export async function getCity(city) {
   const data = await response.json();
 
   if (!data.results || data.results.length === 0) {
-    throw new Error("city not found");
+    throw new Error("CITY_NOT_FOUND");
   }
 
   return data.results[0];

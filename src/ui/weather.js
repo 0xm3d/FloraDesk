@@ -6,6 +6,7 @@ import {
 
 import { getCity, getWeather } from "../api/weather.js";
 import { WEATHER_CODES } from "../utils/weathercodes.js";
+
 async function searchWeather() {
   const city = cityInput.value.trim();
 
@@ -45,11 +46,55 @@ async function searchWeather() {
     wind.className = "mt-2 text-sm";
     wind.textContent = `Wind: ${current.wind_speed_10m} km/h`;
 
+    const rainProbability = daily.precipitation_probability_max[0];
+
     const rain = document.createElement("p");
     rain.className = "mt-2 text-sm";
-    rain.textContent = `Rain probability: ${daily.precipitation_probability_max[0]}%`;
+    rain.textContent = `Rain probability: ${rainProbability}%`;
 
-    weatherInfo.replaceChildren(cityName, temperature, description, wind, rain);
+    const advice = document.createElement("p");
+    advice.className =
+      "mt-4 rounded-xl bg-[#e9efe5] p-4 text-sm font-medium text-[#355c45]";
+
+    const adviceIcon = document.createElement("i");
+    adviceIcon.className = "fa-solid mr-2";
+
+    const temperatureValue = current.temperature_2m;
+
+    if (rainProbability >= 60) {
+      adviceIcon.classList.add("fa-umbrella");
+      advice.append(
+        adviceIcon,
+        document.createTextNode(
+          "Rain is likely. Check the soil before watering to avoid overwatering.",
+        ),
+      );
+    } else if (temperatureValue >= 30) {
+      adviceIcon.classList.add("fa-sun");
+      advice.append(
+        adviceIcon,
+        document.createTextNode(
+          "High temperatures. Monitor soil moisture and water plants when needed.",
+        ),
+      );
+    } else {
+      adviceIcon.classList.add("fa-leaf");
+      advice.append(
+        adviceIcon,
+        document.createTextNode(
+          "Weather conditions look moderate. Maintain your usual watering schedule.",
+        ),
+      );
+    }
+
+    weatherInfo.replaceChildren(
+      cityName,
+      temperature,
+      description,
+      wind,
+      rain,
+      advice,
+    );
   } catch (error) {
     if (error.message === "CITY_NOT_FOUND") {
       weatherInfo.textContent = "City not found. Please try again.";
