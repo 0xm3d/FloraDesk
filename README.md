@@ -1,8 +1,8 @@
 # 🌱 FloraDesk: Nursery Management & Agricultural Weather
 
-FloraDesk is a web application that helps a plant nursery **manage its inventory** and **check the weather in its city** to adapt watering.
+FloraDesk is a web application that helps a plant nursery **manage its inventory** and **check the weather in a selected city** to adapt its watering routine.
 
-Until now, the nursery tracked everything on paper, which led to counting errors, surprise stock shortages and guesswork about when to water. FloraDesk replaces that with a simple, responsive and accessible interface built in **100% vanilla JavaScript**.
+Until now, the nursery tracked everything on paper, which could lead to counting errors, unexpected stock shortages, and guesswork about when to water. FloraDesk replaces that with a simple, responsive, and accessible interface built with **100% vanilla JavaScript**.
 
 - **Live demo:** https://flora-desk-blush.vercel.app/
 - **Project board:** https://medbouhadi03.atlassian.net/jira/software/projects/FD/list?jql=project+%3D+%22FD%22+AND+status+%3D+Done&atlOrigin=eyJpIjoiZTVlOTVlMDFkOTA1NGU5MDg2NTUxM2U1ZThjYjRiNGYiLCJwIjoiaiJ9
@@ -12,54 +12,63 @@ Until now, the nursery tracked everything on paper, which led to counting errors
 ## ✨ Features
 
 ### 📊 Dashboard
-- **Total references**: number of different plant species
-- **Total stock**: number of individual plants
-- **Inventory value**: `quantity × price` for every plant, in DH
-- Calculated with `reduce` and updated instantly after every addition, modification or deletion
+
+- **Total references:** number of different plant types
+- **Total stock:** number of individual plants
+- **Inventory value:** quantity × price for every plant, in DH
+- Calculated using `reduce` and updated after every addition, modification, or deletion
 
 ### 🌦️ Weather by city
-- Type a city (Rabat, Agadir, Berkane…) and press **Search** or **Enter**
-- Shows temperature, sky conditions, wind speed, precipitation (mm) and today's rain probability
-- A **watering tip** based on the weather (rain, heat, strong wind, cold or normal conditions)
-- A **loader** while the data is loading; the search button is disabled during the request
-- **Clear error messages** when the city doesn't exist or there's no internet connection
-- If two searches are made quickly, only the result of the latest one is shown
+
+- Search for a city (Rabat, Agadir, Berkane...) using the Search button or Enter key
+- Displays temperature, weather conditions, wind speed, and today's rain probability
+- Weather condition icons and descriptions are handled by the `WEATHER_CODES` object
+- Displays a **plant-care tip** based on rain probability and temperature
+- Uses Font Awesome icons for the plant-care advice
+- Shows a loading message while weather data is being retrieved
+- Displays clear error messages when a city cannot be found or weather data cannot be loaded
 
 ### 🪴 Inventory (CRUD)
-- **Read:** 120 starting plants loaded from `plants.json` with `fetch` and shown as cards
-- **Add:** form in a native `<dialog>`, validated with regular expressions
-- **Modify:** the same form, pre-filled with the plant's data
-- **Delete:** only after a confirmation dialog (Cancel changes nothing)
-- **Critical stock badge** when the quantity is 5 or less
-- Plants without an image (or with a broken image link) get a placeholder
-- Everything happens **without reloading the page**
+
+- **Read:** 120 starting plants loaded from `plants.json` using the Fetch API and displayed as cards
+- **Add:** form inside a native `<dialog>`, with custom validation
+- **Modify:** reuse the form with the selected plant's data
+- **Delete:** requires confirmation; cancelling leaves the plant unchanged
+- **Critical stock badge:** appears when the quantity is 5 or less
+- Plants without an image, or with a broken image link, display a placeholder
+- All inventory operations happen without reloading the page
 
 ### ✅ Form validation
-- Validation **in real time** (while typing) **and** when submitting
-- The error message appears **under the field**
-- On an invalid submit, the cursor moves to the first wrong field
+
+- Validation in real time while typing or changing a field, and again when submitting
+- Error messages appear under the corresponding fields
+- Invalid submissions are blocked
 
 | Field | Rule | Refused example |
 |---|---|---|
-| Name / scientific name | required, not only spaces | `""`, `"   "` |
-| Category / exposition / watering | an option must be chosen | the placeholder option |
-| Quantity | whole number ≥ 0 | `abc`, `-3`, `4.5` |
-| Price | positive number (> 0) | `-20`, `0` |
-| Image URL | optional, but a real `http(s)` URL if filled | `image` |
+| Name / scientific name | Required, not only spaces | `""`, `"   "` |
+| Category / exposition / watering | An option must be selected | Placeholder option |
+| Quantity | Whole number ≥ 0 | `abc`, `-3`, `4.5` |
+| Price | Positive number (> 0) | `-20`, `0` |
+| Image URL | Optional, but must be a valid HTTP(S) URL when provided | `image` |
 
 ### 🔎 Search, filter & sort
-- **Search** by common name or scientific name, while typing
-- **Filter** by category: Aromatic, Interior plant, Fruit tree, Succulent, Ornamental plant
-- **Sort** by name (A–Z / Z–A), price (↑ / ↓) or quantity (↑ / ↓)
-- The search, filter and sort **stay applied** after adding, editing or deleting a plant
-- **Empty state:** a message when nothing matches
+
+- **Search** by common name or scientific name while typing
+- **Filter** plants by category
+- **Sort** by name (A–Z / Z–A), price (low to high / high to low), or quantity
+- Combine search, category filtering, and sorting
+- **Empty state:** displays a message when no plants match the search or filters
 
 ### ♿ Accessibility & responsive design
-- Semantic HTML: `header`, `nav`, `main`, `section`, `article`, `footer`
-- A `<label for>` on every field, plus `aria-live`, `aria-invalid` and `aria-describedby` for errors
-- Native `<dialog>` elements: focus stays inside, **Escape** closes them
-- Full keyboard navigation with **Tab**
-- Responsive at **375 px, 768 px and 1440 px**, with Flexbox and CSS Grid
+
+- Semantic HTML structure using elements such as `header`, `nav`, `main`, `section`, `article`, and `footer`
+- Labels connected to their form fields using `for` and `id`
+- `aria-live` regions for dynamic messages
+- Native HTML `<dialog>` elements for forms and deletion confirmation
+- Keyboard navigation using Tab and keyboard-accessible controls
+- Responsive layouts tested at **375px, 768px, and 1440px**
+- Flexbox and CSS Grid for layout
 
 ---
 
@@ -67,15 +76,15 @@ Until now, the nursery tracked everything on paper, which led to counting errors
 
 | Technology | Use |
 |---|---|
-| HTML5 | Semantic structure, native `<dialog>` |
-| Tailwind CSS v4 | Styling and responsive layout |
-| Vanilla JavaScript (ES6+ modules) | All the logic: **no framework** |
-| Fetch API + `async` / `await` | Loading `plants.json` and calling Open-Meteo |
-| [Open-Meteo](https://open-meteo.com/) | Geocoding + weather forecast (free, no API key) |
-| Font Awesome Free | Icons for the watering tips |
-| Vite | Development server and production build (a build tool, not a framework) |
+| HTML5 | Semantic structure and native `<dialog>` elements |
+| Tailwind CSS v4 | Styling and responsive layouts |
+| Vanilla JavaScript (ES6+ modules) | Application logic without a JavaScript framework |
+| Fetch API + `async` / `await` | Loading `plants.json` and requesting weather data |
+| [Open-Meteo](https://open-meteo.com/) | Geocoding and weather forecast (free, no API key) |
+| Font Awesome Free | Icons for plant-care advice |
+| Vite | Development server and production build |
 
-Array methods used: `map`, `filter`, `reduce`, `find`, `findIndex`, `sort`.
+Array methods used: `map`, `filter`, `reduce`, `find`, `findIndex`, and `sort`.
 
 ---
 
@@ -88,25 +97,25 @@ FloraDesk/
 │   │   └── plants.json        → starting inventory (120 plants)
 │   └── favicon.ico
 ├── src/
-│   ├── main.js                → starts the app: loads the plants, first render
-│   ├── style.css              → Tailwind import + theme colors
+│   ├── main.js                → starts the app and loads the plants
+│   ├── style.css              → Tailwind import and theme styles
 │   ├── api/
 │   │   ├── plants.js          → fetches plants.json
-│   │   └── weather.js         → Open-Meteo: city → coordinates → weather
+│   │   └── weather.js         → Open-Meteo geocoding and weather requests
 │   ├── state/
-│   │   └── plants.js          → the plants array + add / update / delete
+│   │   └── plants.js          → inventory state and CRUD operations
 │   ├── dom/
-│   │   └── elements.js        → references to the HTML elements
+│   │   └── elements.js        → references to HTML elements
 │   ├── utils/
-│   │   ├── validation.js      → regex validation rules
-│   │   └── weathercodes.js    → weather code → label + emoji
+│   │   ├── validation.js      → form validation rules
+│   │   └── weathercodes.js    → weather codes, labels, and icons
 │   └── ui/
-│       ├── dashboard.js       → KPIs
-│       ├── weather.js         → weather widget + watering advice
-│       ├── plantCards.js      → plant cards + critical stock badge
-│       ├── plantSearch.js     → search / filter / sort → renderInventory()
-│       ├── plantForm.js       → add / edit dialog + validation
-│       └── plantDelete.js     → delete confirmation dialog
+│       ├── dashboard.js       → dashboard statistics
+│       ├── weather.js         → weather widget and plant-care advice
+│       ├── plantCards.js      → plant cards and stock badge
+│       ├── plantSearch.js     → search, category filter, and sorting
+│       ├── plantForm.js       → add/edit form and validation
+│       └── plantDelete.js     → deletion confirmation
 ├── index.html
 ├── package.json
 └── vite.config.js
@@ -117,32 +126,45 @@ FloraDesk/
 ```text
 user action (click, typing)
         ↓
-state/plants.js        → the data changes first
+ui/ files handle the interaction
         ↓
-renderInventory()      → the grid is redrawn (search, filter and sort kept)
-updateDashboard()      → the KPIs are recalculated
+state/plants.js updates the inventory
+        ↓
+the UI is refreshed
+        ↓
+updateDashboard() recalculates the KPIs
 ```
 
-Only the files in `api/` talk to the outside world (`plants.json` and Open-Meteo). The files in `ui/` each handle one part of the page.
+The `api/` folder handles requests to external data sources. The `ui/` folder handles the different parts of the interface, while `state/` manages the inventory data.
 
 ---
 
 ## 🌐 Weather API
 
-The weather is loaded in **two calls**, with no API key:
+Weather information is retrieved through two Open-Meteo API requests, without an API key:
 
 1. **City → coordinates** ([Geocoding API](https://open-meteo.com/en/docs/geocoding-api))
-   `https://geocoding-api.open-meteo.com/v1/search?name=Agadir&count=1&language=fr`
-2. **Coordinates → weather** ([Forecast API](https://open-meteo.com/en/docs))
-   `https://api.open-meteo.com/v1/forecast?latitude=30.42&longitude=-9.6&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=precipitation_probability_max&forecast_days=1&timezone=auto`
 
-If the geocoding result is empty, the city doesn't exist and an error message is shown in the page.
+   ```text
+   https://geocoding-api.open-meteo.com/v1/search?name=Agadir&count=1
+   ```
+
+2. **Coordinates → weather** ([Forecast API](https://open-meteo.com/en/docs))
+
+   ```text
+   https://api.open-meteo.com/v1/forecast?latitude=30.42&longitude=-9.6&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&forecast_days=1&timezone=auto
+   ```
+
+The application uses the coordinates returned by the geocoding request to retrieve weather information.
+
+If the geocoding result is empty, a city-not-found message is displayed. Network or API errors are also handled with a message in the page.
 
 ---
 
 ## 🚀 Getting started
 
 ### Prerequisites
+
 - [Node.js](https://nodejs.org/) 20 or later
 - npm
 
@@ -155,43 +177,48 @@ npm install
 npm run dev
 ```
 
-Then open the URL shown in the terminal (usually <http://localhost:5173>).
+Then open the URL shown in the terminal (usually http://localhost:5173).
 
 ### Production build
 
 ```bash
-npm run build     # creates the dist/ folder
-npm run preview   # serves the production build locally
+npm run build
+npm run preview
 ```
+
+The production build is generated in the `dist/` folder.
 
 ---
 
-## 🧪 Test scenario
+## 🧪 Test scenarios
 
 | Test | Expected result |
 |---|---|
-| Open the app | The 120 plants from `plants.json` appear, the KPIs are filled |
-| Empty name, price `-20`, quantity `abc` | Saving is blocked, a message appears under each field |
-| Add "Green Mint", 15 DH, stock 8 | The card appears and the KPIs change immediately |
-| Modify a plant's stock to 4 | The **Critical stock** badge appears |
-| Delete → Cancel, then Delete → Confirm | Nothing changes, then the plant disappears |
-| Weather: Agadir → Berkane | Loader, then the new data and a watering tip |
-| DevTools → Offline → search a city | An error message in the page, no crash |
-| Search `xyz123` | "No plants match your search or filters." |
-| One category + price high to low | Only that category, in the right order |
+| Open the app | The 120 plants from `plants.json` appear and dashboard KPIs are calculated |
+| Empty name, price `-20`, quantity `abc` | Submission is blocked and validation messages appear |
+| Add Menthe Verte, price 15 DH, quantity 8 | The plant appears and dashboard values update |
+| Change its quantity to 4 | The critical-stock badge appears |
+| Delete → Cancel, then Delete → Confirm | The plant remains after cancellation and disappears after confirmation |
+| Weather: Agadir → Berkane | The weather information and plant-care advice update for the selected city |
+| DevTools → Offline → search a city | An error message appears in the page without crashing the application |
+| Search `xyz123` | An empty-state message appears |
+| Select a category + sort by price high to low | Only plants from that category appear, in descending price order |
+| Resize to 375px, 768px, and 1440px | The layout adapts to each viewport |
+| Navigate using the keyboard | Interactive elements can be reached and used with the keyboard |
 
 ---
 
 ## 📝 Notes
 
-- The inventory is kept **in memory**: changes are reset when the page is reloaded.
-- New plants get a unique id with `Date.now()`.
-- The categories and expositions are stored in French, exactly as in `plants.json`. Only the text shown in the menus is in English.
+- The inventory is kept **in memory**. Changes are reset when the page is reloaded.
+- New plants receive a unique ID using `Date.now()`.
+- Categories and exposition values are stored in French, matching the values in `plants.json`.
+- Weather data is retrieved from Open-Meteo and requires an internet connection.
 
 ---
 
 ## 👤 Author
 
-**0xm3d**: [GitHub](https://github.com/0xm3d)
+**0xm3d** — [GitHub](https://github.com/0xm3d)
 
-Project built during the Simplon training (30/11 – 04/12/2026).
+Project built during the YouCode training program (30/11 – 04/12/2026).
