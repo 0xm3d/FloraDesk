@@ -20,7 +20,7 @@ export function createPlantCard(plant) {
   const card = document.createElement("article");
 
   card.className =
-    "group overflow-hidden rounded-xl border border-[#E6E7DE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg";
+    "article group overflow-hidden rounded-xl border border-[#E6E7DE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg";
 
   // create plant image
   const img = document.createElement("img");
@@ -69,7 +69,7 @@ export function createPlantCard(plant) {
 
   // price
   const price = document.createElement("p");
-  price.textContent = `${plant.price} MAD`;
+  price.textContent = `${plant.price}`;
   price.className = "mt-2 text-lg font-semibold text-[#355C45]";
 
   div.append(name, scName, category, exposition, quantity, price);
