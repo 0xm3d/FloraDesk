@@ -22,3 +22,16 @@ async function init() {
 }
 
 init();
+
+// const cards = document.querySelectorAll(".article");
+// console.log(cards);
+// for (let card of cards) {
+//   let nerArr = [];
+//   // if()
+// }
+
+let plants = getPlants();
+const filteredPlant = plants.filter((plant) => {
+  return plant.price >= 100;
+});
+console.log(filteredPlant);
